@@ -1,0 +1,1 @@
+The DB module provides utilities for executing SQL statements and mapping the results to java objects.
