@@ -5,3 +5,5 @@ Relib consists of the following modules:
 * [[Relib HTTP]] - Controller mapping and request parsing for web apps.
 * [[Relib UI]] - JSP Tag library for generating input fields.
 * [[Relib Util]] - Generic utility methods for standard java objects.
+
+This library is intended to be used by non mission critical applications that need as few dependencies as possible yet still want to take advantage of certain popular framework features. The primary use case for this is to build a "toolbox" application.
