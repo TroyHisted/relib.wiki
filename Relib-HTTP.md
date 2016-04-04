@@ -3,7 +3,6 @@ Java HTTP Request mapping and routing module.
 ## Features
 * Annotation based URL mapping
 * Request parameter to bean conversion
-* Response views
 * Supports POJOs and JavaBeans
 
 ## Examples
