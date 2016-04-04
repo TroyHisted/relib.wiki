@@ -16,8 +16,8 @@ import java.util.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import org.jdbcquery.Query;
-import org.jdbcquery.RowMapper;
+import org.relib.db.Query;
+import org.relib.db.RowMapper;
 
 public class EmployeeDao {
 
@@ -54,7 +54,7 @@ public class EmployeeDao {
   * This class must implement the `getName()` method that returns a custom name for the connection. This may 
   be useful if there are multiple databases.
 2. Expose the class as an SPI service.
-  * Create a file called _org.jdbcquery.JdbcConnector_ in your _META-INF_ folder.
+  * Create a file called _org.relib.db.JdbcConnector_ in your _META-INF_ folder.
   * In that file specify the fully qualified name of your _JdbcConnection_ implementation.
  
 ### Sample JdbcConnection implementation
@@ -69,8 +69,8 @@ import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
 
-import org.jdbcquery.DaoException;
-import org.jdbcquery.JdbcConnector;
+import org.relib.db.DaoException;
+import org.relib.db.JdbcConnector;
 
 public class MySqlConnection implements JdbcConnector {
 
