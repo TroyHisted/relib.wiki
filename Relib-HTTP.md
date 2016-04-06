@@ -63,10 +63,7 @@ Additionally, the handler may specify any combination of the optional `method`, 
 ```java
 @HandleRequest(method=HttpMethod.PUT, accept=MediaType.JSON, contentType=MediaType.JSON)
 ```
-
-
-todo: how do requests get resolved
-todo: method type, media type, and accepts type
+To determine if a request should be processed by a particular `HandleRequest`, first the method is checked, then contentType, accept, and finally the path. This order determines the priority of ambiguous mappings.  
 
 ###Request parsing
 todo:
