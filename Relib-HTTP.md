@@ -66,6 +66,26 @@ Additionally, the handler may specify any combination of the optional `method`, 
 To determine if a request should be processed by a particular `HandleRequest`, first the method is checked, then contentType, accept, and finally the path. This order determines the priority of ambiguous mappings.  
 
 ###Request parsing
+
+The arguments of any `HandleRequest` method are built dynamically based on the argument type and certain annotations.
+
+By default, `HttpServletRequest` and `HttpServletResponse` are available.
+```java
+@HandleRequest
+public void doSomething(HttpServletRequest req, HttpServletResponse resp) {
+	req.getParameter("fieldName");
+}
+``` 
+Other arguments may be pre-populated by using the `PathParam`, `RequestParam`, or `BeanParam` annotations. 
+
+####PathParam
+The `@PathParam` annotation will populate the argument based on the value from the URL path. To use this, the HandleRequest path must include a portion of that path that is to be treated as a wild card. While not required, the general convention is to wrap the wild card in curly braces.
+```
+@HandleRequest("/zip/{zipCode}")
+public void handleZip(@PathParam("{zipCode}") String zip) {
+	// do something with the zip
+}
+
 todo:
 Automatic parameters
 path params
