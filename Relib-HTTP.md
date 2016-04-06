@@ -43,9 +43,27 @@ public class RootController extends Controller {
 }
 ```
 ###URL mapping
-This module is built on top of Servlet technology. As such, a Servlet is required, either through web.xml configuration or through the more recent WebServlet annotation. It's recommended to use a wildcard mapping (e.g. /root/*) so that any nested paths will still resolve to the same Servlet.
+This module is built on top of Servlet technology. As such, a Servlet is required either through web.xml configuration or the more recent WebServlet annotation. Using a wildcard mapping (e.g. /root/*) is recommended to ensure nested paths will resolve to the Servlet.
+```java
+@WebServlet("/root/*")
+```
 
-Requests are processed via the RequestHandler class. You can manually create a new RequestHandler for your servlet or you can simply extend the Controller class. All that the Controller superclass does is delegate the various doGet/doPost methods to the RequestHandler.handleRequest(req, resp) method. Extending Controller is recommended, but not required.
+Mapped methods are invoked through the `handleRequest(req, resp)` method of the `RequestHandler` class. The various servlet doGet/doPost/etc... methods must all delegate to `handleRequest`. The preferred way to accomplish this is to have the servlet extend the `Controller` class which has the delegation already implemented.
+```java
+import org.relib.http.Controller;
+
+public class RootController extends Controller
+```
+####HandleRequest
+Methods are mapped using the `@HandleRequest` annotation. The handler may designate the path (relative to the servlet mapping) using the value attribute. If not specified the path will default to "/".
+```java
+@HandleRequest("/home")
+```
+Additionally, the handler may specify any combination of the optional `method`, `accept` and `contentType` values. Method specifies the `HttpMethod` (GET/POST/etc..). Accept specifies the format of data returned by the method (the source of the http request will accept a response in the specified format). Content-Type specifies the format of the data coming into the method (the contents of the request are in the specified format).
+```java
+@HandleRequest(method=HttpMethod.PUT, accept=MediaType.JSON, contentType=MediaType.JSON)
+```
+
 
 todo: how do requests get resolved
 todo: method type, media type, and accepts type
