@@ -80,15 +80,16 @@ Other arguments may be pre-populated by using the `PathParam`, `RequestParam`, o
 
 ####PathParam
 The `@PathParam` annotation will populate the argument based on the value from the URL path. To use this, the HandleRequest path must include a portion of that path that is to be treated as a wild card. While not required, the general convention is to wrap the wild card in curly braces.
-```
+```java
 @HandleRequest("/zip/{zipCode}")
 public void handleZip(@PathParam("{zipCode}") String zip) {
 	// Given a request for domain.com/zip/55555 the zip will be populated with "55555"
 }
+```
 
 ####RequestParam
 The `@RequestParam` annotation will populate the argument based on the value from a request parameter. 
-```
+```java
 @HandleRequest("/customer")
 public void loadCustomer(@RequestParam("customerId") Integer id) {
 	// Given a request for domain.com/customer?customerId=123 the id will be populated with 123
@@ -96,13 +97,12 @@ public void loadCustomer(@RequestParam("customerId") Integer id) {
 ```
 ####RequestBean
 The `@RequestBean` annotation will populate the argument based by building an object of the argument type and populating it from the request arguments using BeanUtils. 
-```
+```java
 @HandleRequest("/order")
 public void savePerson(@RequestBean Person person) {
 	// Given a request for domain.com/user?name=bob&age=40 the person will be created with a name "bob" and age 40
 }
 ```
-
 
 ###Returning a View
 todo:
