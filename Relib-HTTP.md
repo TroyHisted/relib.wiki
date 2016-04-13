@@ -1,4 +1,4 @@
-Java HTTP Request mapping and routing module.
+HTTP Request mapping and routing module.
 
 ## Features
 * Annotation based URL mapping
@@ -67,9 +67,9 @@ To determine if a request should be processed by a particular `HandleRequest`, f
 
 ###Request parsing
 
-The arguments of any `HandleRequest` method are built dynamically based on the argument type and certain annotations.
+The arguments of any `HandleRequest` method are built dynamically based on the argument type and special parameter annotations.
 
-By default, `HttpServletRequest` and `HttpServletResponse` are available.
+By default, `HttpServletRequest` and `HttpServletResponse` are always available. If you wish to access them from your method simply include them in the method signature.
 ```java
 @HandleRequest
 public void doSomething(HttpServletRequest req, HttpServletResponse resp) {
@@ -83,14 +83,25 @@ The `@PathParam` annotation will populate the argument based on the value from t
 ```
 @HandleRequest("/zip/{zipCode}")
 public void handleZip(@PathParam("{zipCode}") String zip) {
-	// do something with the zip
+	// Given a request for domain.com/zip/55555 the zip will be populated with "55555"
 }
 
-todo:
-Automatic parameters
-path params
-request params
-request bean
+####RequestParam
+The `@RequestParam` annotation will populate the argument based on the value from a request parameter. 
+```
+@HandleRequest("/customer")
+public void loadCustomer(@RequestParam("customerId") Integer id) {
+	// Given a request for domain.com/customer?customerId=123 the id will be populated with 123
+}
+```
+####RequestBean
+The `@RequestBean` annotation will populate the argument based by building an object of the argument type and populating it from the request arguments using BeanUtils. 
+```
+@HandleRequest("/order")
+public void savePerson(@RequestBean Person person) {
+	// Given a request for domain.com/user?name=bob&age=40 the person will be created with a name "bob" and age 40
+}
+```
 
 
 ###Returning a View
