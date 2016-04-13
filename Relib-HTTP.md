@@ -103,6 +103,14 @@ public void savePerson(@RequestBean Person person) {
 	// Given a request for domain.com/user?name=bob&age=40 the person will be created with a name "bob" and age 40
 }
 ```
+If the parameters for the object have a common prefix you may specify that prefix in the `@RequestBean` value to have it ignored when mapping to your object.
+```
+@HandleRequest("/transfer")
+public void savePerson(@RequestBean("buyer") Person buyer, @RequestBean("seller") Person seller) {
+	// Given a request for domain.com/transfer?buyerName=jim&buyerAge=29&sellerName=bob&sellerAge=40
+	// The buyer will be populated with a name "jim" and age 29. 
+	// The seller will be populated with a name "bob" and age 40. 
+}
 
 ###Returning a View
 todo:
