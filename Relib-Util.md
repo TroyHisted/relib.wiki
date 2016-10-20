@@ -44,7 +44,7 @@ Strings.defaultString(null, "bar"); // bar
 ```
 
 # ToString
-
+Reflectively builds a String representation of the specified object. 
 ```java
 public String toString() {
     return ToString.of(this).build();
