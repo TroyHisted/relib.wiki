@@ -32,10 +32,15 @@ list.add(3, "Foo");
 # Strings
 
 ```java
+Strings.equals("foo", null); // false
 Strings.isBlank("  "); // true
+Strings.isNumeric("123"); // true
+Strings.substring("Racecar", 1, 3); // ace
 Strings.trim("   abc  "); // abc
+Strings.trim("/some/file/path/", '/'); // some/file/path
 Strings.trim(null); // null
 Strings.capitalize("noun"); // Noun
+Strings.defaultString(null, "bar"); // bar
 ```
 
 # ToString
