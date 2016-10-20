@@ -114,6 +114,40 @@ public void savePerson(@RequestBean("buyer") Person buyer, @RequestBean("seller"
 ```
 
 ###Returning a View
-todo:
-resolving a jsp
-returning a redirect
+The return type and `accept` property of the controller method, annotated with `@HandleRequest`, is used to control the response behavior. 
+
+#### Forwarding to a JSP
+Return an instance of `org.relib.http.View` using the `viewPath` to specify the location of the jsp file to use.
+```java
+@HandleRequest(value = "/root", method = HttpMethod.GET)
+public View home() {
+    return View.of("/WEB-INF/view/root.jsp").put("person", new Person());
+}
+```
+The `View` may be constructed using the `new` keyword or by using the static `of` method.
+```java
+View homePage = new View("/WEB-INF/view/home.jsp");
+View aboutPage = View.of("/WEB-INF/view/about.jsp");
+```
+Objects may be added to the view using the `put` method. This method returns the view to support method chaining. 
+```java
+View.of("/page.jsp").put("foo", 1).put("bar", 2);
+```
+
+#### Return void to generate no response.
+If you wish to control the response, potentially to return a file instead of a jsp, set the return type of your controller method to void. 
+```java
+@HandleRequest(value = "/download", method = HttpMethod.GET)
+public void home(HttpServletResponse response) {
+    // Code that writes a file directly to the response.
+}
+```
+
+#### Return JSON
+Set the accept property of the `@HandleRequest` annotation to `MediaType.JSON` and have the method return the object that is to be converted. Internally this uses `Json.toJson` to handle the object conversion.
+```java
+@HandleRequest(value = "/person", method = HttpMethod.GET, accept = MediaType.JSON)
+public Person home() {
+    return new Person();
+}
+```
