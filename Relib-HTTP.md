@@ -96,7 +96,7 @@ public void loadCustomer(@RequestParam("customerId") Integer id) {
 }
 ```
 ####RequestBean
-The `@RequestBean` annotation will populate the argument based by building an object of the argument type and populating it from the request arguments using BeanUtils. 
+The `@RequestBean` annotation will populate the argument by building an object of the argument type and populating it from the request arguments using BeanUtils. 
 ```java
 @HandleRequest("/order")
 public void savePerson(@RequestBean Person person) {
