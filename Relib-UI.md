@@ -13,7 +13,44 @@ A flexible input tag capable of rendering multiple types of form input fields.
 <r:input type="textarea" value="${person.bio}" />
 ```
 
-## Input
+## html
+```java
+<r:html />
+```
+* Writes out the standard html5 tag.
+* Defaults the lang attribute to "en". 
+* Supports dynamic attributes.
+
+## js
+```java
+<r:js src="/foo.js" />
+```
+* Writes out a script tag.
+* The base of the url is generated using c:url, allowing you to specify just the path within your web root. This works well for allowing linking within an IDE (e.g. Eclipse). 
+* If the tag contains a body it will be wrapped in CDATA. 
+
+### Attributes
+**src**: Specifies the path to the js file. (Required)
+
+**context**: Specifies the root context to prefix the src path with. Defaults to the application context of this application.
+
+## css
+```java
+<r:css src="/foo.css" />
+```
+* Writes out a link tag for a stylesheet.
+* The base of the url is generated using c:url, allowing you to specify just the path within your web root. This works well for allowing linking within an IDE (e.g. Eclipse). 
+* If the tag contains a body it will be wrapped in CDATA. 
+
+### Attributes
+**src**: Specifies the path to the js file. (Required)
+
+**context**: Specifies the root context to prefix the src path with. Defaults to the application context of this application.
+
+## input
+```java
+<r:input type="text" value="${value}" />
+```
 * All attributes are optional. 
 * Supports dynamic attributes. Even if the attribute you write is not listed below, it will still be written out to the tag. 
 
