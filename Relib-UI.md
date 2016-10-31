@@ -126,3 +126,18 @@ Some controls provide the ability to prevent a particular option from being chos
 Represents a message that can be presented to a user.
 
 A message has a level which indicates the significance of the message. There are several default levels which range from debug to error. The implementor may use or expand upon these default levels, or may choose to use their own scheme.
+
+The message levels are:
+* 10 - Message.DEBUG_LEVEL
+* 20 - Message.INFO_LEVEL
+* 25 - Message.SUCCESS_LEVEL
+* 30 - Message.WARNING_LEVEL
+* 40 - Message.ERROR_LEVEL
+
+There are pre-defined classes for each of the default levels: DebugMessage, InfoMessage, SuccessMessage, WarningMessage, and ErrorMessage.
+
+```java 
+Message foo = new WarningMessage("Bar is required");
+foo.getLevel(); // 30
+foo.getText(); // Bar is required
+```
