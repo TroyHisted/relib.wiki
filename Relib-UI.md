@@ -1,7 +1,7 @@
 The UI module provides a tag library and several supporting classes.
 
 * [Tag Library](#tag-library)
-* [Field](#field-1)
+* [Field](#field)
 * [Option](#option)
 * [Message](#message)
 
@@ -16,7 +16,7 @@ A flexible input tag capable of rendering multiple types of form input fields.
 <r:input type="textarea" value="${person.bio}" />
 ```
 
-### html
+### r:html
 ```java
 <r:html />
 ```
@@ -24,7 +24,7 @@ A flexible input tag capable of rendering multiple types of form input fields.
 * Defaults the lang attribute to "en". 
 * Supports dynamic attributes.
 
-### js
+### r:js
 ```java
 <r:js src="/foo.js" />
 ```
@@ -37,7 +37,7 @@ A flexible input tag capable of rendering multiple types of form input fields.
 
 **context**: Specifies the root context to prefix the src path with. Defaults to the application context of this application.
 
-### css
+### r:css
 ```java
 <r:css src="/foo.css" />
 ```
@@ -50,7 +50,7 @@ A flexible input tag capable of rendering multiple types of form input fields.
 
 **context**: Specifies the root context to prefix the src path with. Defaults to the application context of this application.
 
-### input
+### r:input
 ```java
 <r:input type="text" value="${value}" />
 ```
@@ -72,7 +72,7 @@ A flexible input tag capable of rendering multiple types of form input fields.
 
 **enabledProperty**: Specifies which property of an option to use as the indicator for enable. If unspecified, all options will be enabled.
 
-### field
+### r:field
 ```java
 <r:field type="radio" value="${name.genderField}" />
 ```
@@ -95,21 +95,6 @@ A flexible input tag capable of rendering multiple types of form input fields.
 **labelProperty**: Specifies which property of an option to use as the label.  If unspecified, the toString of the option will be used.
 
 **enabledProperty**: Specifies which property of an option to use as the indicator for enable. If unspecified, all options will be enabled.
-
-## Field
-Represents a field that a user can interact with to provide information to the application.
-
-A field is the smallest validatable piece of input. Typically a Field will simply wrap a String, however there are circumstances where wrapping a more complex object may be appropriate. An example might be a ZipCode object that contains both the zip and additional 4.
-
-A field provides both bean properties and fluent setters for the following:
-* **value**: The wrapped value of the field.
-* **label**: The label for the input field on the form.
-* **message**: A message describing the state of the field, generally used for presenting an error message.
-* **options**: A list of values that the user can choose from.
-
-A field may be erred through the [Message](#message) it contains. If the message is of an error type, then the field is considered to be erred. Likewise, if the field has no message, it is not erred. A [Message](#message) may represent many other states of validation as well.
-
-Each property is also exposed with a fluent setter. These setters both set the property value and return the Field. This allows for convenient chaining of properties when constructing a Field.
 
 ## Option
 Represents a value that could be selected as the desired value for a field.
@@ -161,3 +146,18 @@ Message foo = new WarningMessage("Bar is required");
 foo.getLevel(); // 30
 foo.getText(); // Bar is required
 ```
+
+## Field
+Represents a field that a user can interact with to provide information to the application.
+
+A field is the smallest validatable piece of input. Typically a Field will simply wrap a String, however there are circumstances where wrapping a more complex object may be appropriate. An example might be a ZipCode object that contains both the zip and additional 4.
+
+A field provides both bean properties and fluent setters for the following:
+* **value**: The wrapped value of the field.
+* **label**: The label for the input field on the form.
+* **message**: A message describing the state of the field, generally used for presenting an error message.
+* **options**: A list of values that the user can choose from.
+
+A field may be erred through the [Message](#message) it contains. If the message is of an error type, then the field is considered to be erred. Likewise, if the field has no message, it is not erred. A [Message](#message) may represent many other states of validation as well.
+
+Each property is also exposed with a fluent setter. These setters both set the property value and return the Field. This allows for convenient chaining of properties when constructing a Field.
