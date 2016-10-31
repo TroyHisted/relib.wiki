@@ -115,7 +115,10 @@ Each property is also exposed with a fluent setter. These setters both set the p
 Represents a value that could be selected as the desired value for a field.
 
 ```java
-Option[] genderOptions = new Option[] { new InputOption("M", "Male"), new InputOption("F", "Female") }; 
+Option[] genderOptions = new Option[] { 
+    new InputOption("M", "Male"), 
+    new InputOption("F", "Female") 
+}; 
 ```
 
 The value property is the value that is submitted when the particular option is selected by the user. Depending on the input control used, this may also be the value that is displayed to the user. Certain controls like a text input with a datalist do not allow the value and label to differ. As such, the label will be ignored and the value will be used both as the displayed text and as the submitted value.
@@ -136,7 +139,7 @@ Option option = new Option("value", "label", "group");
 Some controls provide the ability to prevent a particular option from being chosen. When an option is used for one of those controls the enabled property can be used to specify whether a user is allowed or disallowed from selecting the option.
 ```java
 Option disabled_a = new Disabled(new InputOption("foo", "bar")); // Disabled via wrapper
-Option disabled_b = new OptionBuilder().enabled(false).label("foo").value("bar").build(); // Disabled via builder
+Option disabled_b = new OptionBuilder().enabled(false).label("foo").value("bar").build(); 
 ```
 
 ## Message
