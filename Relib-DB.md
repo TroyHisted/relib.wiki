@@ -49,7 +49,7 @@ public class EmployeeDao {
 ```
 
 ## Configuration
-1. Create a class that implements _JdbcConnection_.
+1. Create a class that implements _JdbcConnector_.
   * This class must implement the `getConnection()` method that simply returns a `java.sql.Connection`.
   * This class must implement the `getName()` method that returns a custom name for the connection. This may 
   be useful if there are multiple databases.
