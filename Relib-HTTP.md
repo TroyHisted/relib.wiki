@@ -42,7 +42,7 @@ public class RootController extends Controller {
 	}
 }
 ```
-###URL mapping
+### URL mapping
 This module is built on top of Servlet technology. As such, a Servlet is required either through web.xml configuration or the more recent WebServlet annotation. Using a wildcard mapping (e.g. /root/*) is recommended to ensure nested paths will resolve to the Servlet.
 ```java
 @WebServlet("/root/*")
@@ -54,7 +54,7 @@ import org.relib.http.Controller;
 
 public class RootController extends Controller
 ```
-####HandleRequest
+#### HandleRequest
 Methods are mapped using the `@HandleRequest` annotation. The handler may designate the path (relative to the servlet mapping) using the value attribute. If not specified the path will default to "/".
 ```java
 @HandleRequest("/home")
@@ -65,7 +65,7 @@ Additionally, the handler may specify any combination of the optional `method`, 
 ```
 To determine if a request should be processed by a particular `HandleRequest`, first the method is checked, then contentType, accept, and finally the path. This order determines the priority of ambiguous mappings.  
 
-###Request parsing
+### Request parsing
 
 The arguments of any `HandleRequest` method are built dynamically based on the argument type and special parameter annotations.
 
@@ -78,7 +78,7 @@ public void doSomething(HttpServletRequest req, HttpServletResponse resp) {
 ``` 
 Other arguments may be pre-populated by using the `PathParam`, `RequestParam`, or `BeanParam` annotations. 
 
-####PathParam
+#### PathParam
 The `@PathParam` annotation will populate the argument based on the value from the URL path. To use this, the HandleRequest path must include a portion of that path that is to be treated as a wild card. While not required, the general convention is to wrap the wild card in curly braces.
 ```java
 @HandleRequest("/zip/{zipCode}")
@@ -87,7 +87,7 @@ public void handleZip(@PathParam("{zipCode}") String zip) {
 }
 ```
 
-####RequestParam
+#### RequestParam
 The `@RequestParam` annotation will populate the argument based on the value from a request parameter. 
 ```java
 @HandleRequest("/customer")
@@ -95,7 +95,7 @@ public void loadCustomer(@RequestParam("customerId") Integer id) {
 	// Given a request for domain.com/customer?customerId=123 the id will be populated with 123
 }
 ```
-####RequestBean
+#### RequestBean
 The `@RequestBean` annotation will populate the argument by building an object of the argument type and populating it from the request arguments using BeanUtils. 
 ```java
 @HandleRequest("/order")
@@ -113,7 +113,7 @@ public void savePerson(@RequestBean("buyer") Person buyer, @RequestBean("seller"
 }
 ```
 
-###Returning a View
+### Returning a View
 The return type and `accept` property of the controller method, annotated with `@HandleRequest`, is used to control the response behavior. 
 
 #### Forwarding to a JSP
